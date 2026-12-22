@@ -210,12 +210,16 @@ class WPBN_CLI {
             );
         }
 
-        if ( empty( $items ) ) {
+        $format = isset( $assoc['format'] ) ? $assoc['format'] : 'table';
+        if ( 'table' === $format && empty( $items ) ) {
             WP_CLI::log( 'No backups found.' );
             return;
         }
 
-        $format = isset( $assoc['format'] ) ? $assoc['format'] : 'table';
+        if ( 'ids' === $format ) {
+            $items = array_column( $items, 'id' );
+        }
+
         \WP_CLI\Utils\format_items( $format, $items, $fields );
     }
 
